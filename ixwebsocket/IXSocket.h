@@ -17,10 +17,11 @@
 #include <sys/types.h>
 #endif
 
-#ifdef _WIN32
-#include <basetsd.h>
 #ifdef _MSC_VER
-typedef SSIZE_T ssize_t;
+#if defined(_WIN64)
+ using ssize_t = __int64; 
+#else
+ using ssize_t = long;
 #endif
 #endif
 

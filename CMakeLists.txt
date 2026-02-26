@@ -6,11 +6,8 @@
 cmake_minimum_required(VERSION 3.4.1...3.17.2)
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/CMake;${CMAKE_MODULE_PATH}")
 
-project(ixwebsocket LANGUAGES C CXX VERSION 11.4.6)
+project(ixwebsocket LANGUAGES CXX VERSION 11.4.6)
 
-set (CMAKE_CXX_STANDARD 11)
-set (CXX_STANDARD_REQUIRED ON)
-set (CMAKE_CXX_EXTENSIONS OFF)
 set (CMAKE_EXPORT_COMPILE_COMMANDS yes)
 
 option (BUILD_DEMO OFF)
@@ -171,11 +168,14 @@ if(BUILD_SHARED_LIBS)
     set_target_properties(ixwebsocket PROPERTIES VERSION ${PROJECT_VERSION})
 else()
     # Static library
-    add_library( ixwebsocket
+    add_library( ixwebsocket STATIC
         ${IXWEBSOCKET_SOURCES}
         ${IXWEBSOCKET_HEADERS}
     )
 endif()
+
+target_compile_features(ixwebsocket PUBLIC cxx_std_11)
+set_target_properties(ixwebsocket PROPERTIES STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
 
 if (USE_TLS)
     target_compile_definitions(ixwebsocket PUBLIC IXWEBSOCKET_USE_TLS)
@@ -233,7 +233,7 @@ if (USE_TLS)
   endif()
 endif()
 
-option(USE_ZLIB "Enable zlib support" TRUE)
+option(USE_ZLIB "Enable zlib support" FALSE)
 
 if (USE_ZLIB)
   find_package(ZLIB REQUIRED)

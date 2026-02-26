@@ -9,9 +9,6 @@
 #include <mutex>
 #include <string>
 #include <deque>
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 namespace ix
 {
@@ -33,7 +30,7 @@ namespace ix
         std::mutex _valuesMutex;
 #ifdef _WIN32
         // Windows Event to wake up the socket poll
-        HANDLE _event;
+        void* _event{nullptr};
 #endif
     };
 } // namespace ix
